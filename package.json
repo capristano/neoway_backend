@@ -1,0 +1,32 @@
+{
+  "name": "my_last_wish_backend",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "mocha --recursive test/**/*.js",
+    "lint": "eslint src/**/*.js",
+    "lint:fix": "eslint src/**/*.js --fix",
+    "prettier": "prettier --write \"src/**/*.js\" \"test/**/*.js\"",
+    "build": "webpack --config webpack.config.js",
+    "clean": "rimraf dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "chai": "^5.1.1",
+    "eslint": "^9.6.0",
+    "mocha": "^10.6.0",
+    "nodemon": "^3.1.4",
+    "prettier": "^3.3.2",
+    "rimraf": "^5.0.8",
+    "webpack": "^5.92.1",
+    "webpack-cli": "^5.1.4"
+  }
+}
