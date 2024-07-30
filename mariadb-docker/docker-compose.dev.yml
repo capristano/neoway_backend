@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  mariadb_db:
+    image: mariadb:latest
+    container_name: mariadb_container
+    environment:
+      MARIADB_ROOT_PASSWORD: rootPass3
+      MARIADB_DATABASE: my_last_wish_db
+      MARIADB_USER: dev
+      MARIADB_PASSWORD: devPass3
+    ports:
+      - '3306:3306'
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - db_network
+
+volumes:
+  db_data:
+
+networks:
+  db_network:
+    driver: bridge
