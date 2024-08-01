@@ -1,31 +1,29 @@
 const request = require('supertest');
-const app = require('../server');
-const sequelize = require('../config/database');
-const User = require('../models/user');
-
-beforeAll(async () => {
-  await sequelize.sync({ force: true });
-});
-
-afterAll(async () => {
-  await sequelize.close();
-});
+const { app, getToken } = require('./setupTests');
 
 describe('User Endpoints', () => {
+  let token;
+  let userId;
+
+  beforeAll(() => {
+    token = getToken();
+  });
+
   it('should create a new user', async () => {
     const res = await request(app).post('/api/users/register').send({
-      firstName: 'John',
+      firstName: 'Jane',
       lastName: 'Doe',
-      email: 'john@example.com',
+      email: 'jane@example.com',
       password: 'password',
     });
     expect(res.statusCode).toEqual(201);
     expect(res.body).toHaveProperty('user');
+    userId = res.body.user.id;
   });
 
   it('should login a user', async () => {
     const res = await request(app).post('/api/users/login').send({
-      email: 'john@example.com',
+      email: 'jane@example.com',
       password: 'password',
     });
     expect(res.statusCode).toEqual(200);
@@ -33,36 +31,40 @@ describe('User Endpoints', () => {
   });
 
   it('should get all users', async () => {
-    const res = await request(app).get('/api/users/');
+    const res = await request(app)
+      .get('/api/users/')
+      .set('Authorization', `Bearer ${token}`);
     expect(res.statusCode).toEqual(200);
     expect(res.body.length).toBeGreaterThan(0);
   });
 
   it('should get a user by ID', async () => {
-    const users = await User.findAll();
-    const user = users[0];
-    const res = await request(app).get(`/api/users/${user.id}`);
+    const res = await request(app)
+      .get(`/api/users/${userId}`)
+      .set('Authorization', `Bearer ${token}`);
     expect(res.statusCode).toEqual(200);
-    expect(res.body).toHaveProperty('email', user.email);
+    expect(res.body).toHaveProperty('email', 'jane@example.com');
   });
 
   it('should update a user', async () => {
-    const users = await User.findAll();
-    const user = users[0];
-    const res = await request(app).put(`/api/users/${user.id}`).send({
-      firstName: 'Jane',
-      lastName: 'Doe',
-      email: 'jane@example.com',
-    });
+    const res = await request(app)
+      .put(`/api/users/${userId}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        firstName: 'Jane',
+        lastName: 'Doe',
+        email: 'jane_updated@example.com',
+      });
     expect(res.statusCode).toEqual(200);
     expect(res.body).toHaveProperty('user');
     expect(res.body.user).toHaveProperty('firstName', 'Jane');
+    expect(res.body.user).toHaveProperty('email', 'jane_updated@example.com');
   });
 
   it('should delete a user', async () => {
-    const users = await User.findAll();
-    const user = users[0];
-    const res = await request(app).delete(`/api/users/${user.id}`);
+    const res = await request(app)
+      .delete(`/api/users/${userId}`)
+      .set('Authorization', `Bearer ${token}`);
     expect(res.statusCode).toEqual(200);
     expect(res.body).toHaveProperty('message', 'User deleted successfully');
   });
