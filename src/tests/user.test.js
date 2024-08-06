@@ -17,8 +17,8 @@ describe('User Endpoints', () => {
       password: 'password',
     });
     expect(res.statusCode).toEqual(201);
-    expect(res.body).toHaveProperty('user');
-    userId = res.body.user.id;
+    expect(res.body).toHaveProperty('userId');
+    userId = res.body.userId;
   });
 
   it('should login a user', async () => {

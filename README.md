@@ -21,8 +21,6 @@ cd my_last_wish_backend
 
 ```bash
 npm install
-# or
-yarn install
 ```
 
 ### 3. Configure MariaDB database with Docker Compose
