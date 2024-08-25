@@ -42,6 +42,20 @@ DB_PASSWORD=mypassword
 DB_HOST=localhost
 JWT_SECRET=your_jwt_secret
 PORT=3000
+# Default user that system will use to get a token and generate tests
+# Also used to autenticate on SMTP server
+USER_EMAIL="john@example.com"
+USER_PASS="testUserPass"
+USER_FIRST_NAME=John
+USER_LAST_NAME=Doe
+# You may want to disable it, its working
+# But email servers are not accepint emails from regular computers
+# A server with DNS is needed
+OWN_SMTP_ENABLED=false
+SMTP_SERVER_PORT=2525
+# If you don't have an SMTP server working
+# Need to have an API KEY registered on Sendgrid
+SENDGRID_API_KEY="SG.SENDGRID_API_KEY"
 ```
 
 Replace 'your_jwt_secret' with a secure string.

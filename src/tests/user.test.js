@@ -1,16 +1,13 @@
 const request = require('supertest');
-const { app, getToken } = require('./setupTests');
 
 describe('User Endpoints', () => {
-  let token;
+  const server = global.__SERVER__;
+  const token = global.__TOKEN__;
+
   let userId;
 
-  beforeAll(() => {
-    token = getToken();
-  });
-
   it('should create a new user', async () => {
-    const res = await request(app).post('/api/users/register').send({
+    const res = await request(server).post('/api/users/register').send({
       firstName: 'Jane',
       lastName: 'Doe',
       email: 'jane@example.com',
@@ -22,7 +19,7 @@ describe('User Endpoints', () => {
   });
 
   it('should login a user', async () => {
-    const res = await request(app).post('/api/users/login').send({
+    const res = await request(server).post('/api/users/login').send({
       email: 'jane@example.com',
       password: 'password',
     });
@@ -31,7 +28,7 @@ describe('User Endpoints', () => {
   });
 
   it('should get all users', async () => {
-    const res = await request(app)
+    const res = await request(server)
       .get('/api/users/')
       .set('Authorization', `Bearer ${token}`);
     expect(res.statusCode).toEqual(200);
@@ -39,7 +36,7 @@ describe('User Endpoints', () => {
   });
 
   it('should get a user by ID', async () => {
-    const res = await request(app)
+    const res = await request(server)
       .get(`/api/users/${userId}`)
       .set('Authorization', `Bearer ${token}`);
     expect(res.statusCode).toEqual(200);
@@ -47,7 +44,7 @@ describe('User Endpoints', () => {
   });
 
   it('should update a user', async () => {
-    const res = await request(app)
+    const res = await request(server)
       .put(`/api/users/${userId}`)
       .set('Authorization', `Bearer ${token}`)
       .send({
@@ -62,7 +59,7 @@ describe('User Endpoints', () => {
   });
 
   it('should delete a user', async () => {
-    const res = await request(app)
+    const res = await request(server)
       .delete(`/api/users/${userId}`)
       .set('Authorization', `Bearer ${token}`);
     expect(res.statusCode).toEqual(200);
