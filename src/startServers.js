@@ -1,4 +1,4 @@
-const { spawn } = require('child_process');
+const app = require('./server'); // Import the Express app
 
 const shouldStartSmtpServer = process.env.OWN_SMTP_ENABLED === 'true';
 
@@ -9,7 +9,11 @@ if (shouldStartSmtpServer) {
   });
 }
 
-const appServer = spawn('node', ['src/server.js'], { stdio: 'inherit' });
+// Start the application server directly using app.listen
+const port = process.env.PORT || 3000;
+const appServer = app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
 
 function shutdown() {
   console.log('\nShutting down servers...');
@@ -19,8 +23,10 @@ function shutdown() {
     smtpServer.kill('SIGINT');
   }
 
-  // Gracefully kill the application server
-  appServer.kill('SIGINT');
+  // Gracefully close the application server
+  appServer.close(() => {
+    console.log('App server shutting down...');
+  });
 
   process.exit(0);
 }
