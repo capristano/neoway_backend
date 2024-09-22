@@ -1,7 +1,10 @@
 const crypto = require('crypto');
 
-// Using environment variables for the encryption key and initialization vector (IV)
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY; // Must be 32 bytes
+// Decode the base64-encoded ENCRYPTION_KEY
+const ENCRYPTION_KEY = Buffer.from(process.env.ENCRYPTION_KEY, 'base64');
+if (ENCRYPTION_KEY.length !== 32) {
+  throw new Error('ENCRYPTION_KEY must be 32 bytes after Base64 decoding');
+}
 const IV_LENGTH = 16; // AES block size
 
 // Encrypt function

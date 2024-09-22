@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
+const Account = require('./account');
 
 const User = sequelize.define('User', {
   id: {
@@ -28,5 +29,9 @@ const User = sequelize.define('User', {
     allowNull: false,
   },
 });
+
+// Associate User with Account
+User.hasOne(Account, { foreignKey: 'userId', onDelete: 'CASCADE' });
+Account.belongsTo(User, { foreignKey: 'userId' });
 
 module.exports = User;
