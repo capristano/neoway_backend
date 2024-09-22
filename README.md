@@ -56,10 +56,27 @@ SMTP_SERVER_PORT=2525
 # If you don't have an SMTP server working
 # Need to have an API KEY registered on Sendgrid
 SENDGRID_API_KEY="SG.SENDGRID_API_KEY"
+# This is used to encrypt user sensitive information
+# A 32 bytes key in base64
+ENCRYPTION_KEY=your_encryption_key
 ```
 
 Replace 'your_jwt_secret' with a secure string.
 Using a online pass generator or one of the followings commands.
+
+Linux/macOS:
+
+```bash
+openssl rand -base64 32
+```
+
+Windows (PowerShell):
+
+```powershell
+[System.Convert]::ToBase64String((New-Object Security.Cryptography.RNGCryptoServiceProvider).GetBytes(32))
+```
+
+Replace 'your_encryption_key' with a secure string, need to be 32 bytes and encrypted in base64.
 
 Linux/macOS:
 
