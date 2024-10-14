@@ -2,7 +2,8 @@ const ProofOfLife = require('../models/proofOfLife');
 
 exports.getProofOfLife = async (req, res) => {
   try {
-    const proofOfLife = await ProofOfLife.findOne(); // You can refine the search query as necessary
+    const userId = req.user.id;
+    const proofOfLife = await ProofOfLife.findOne({ where: { userId } });
     if (!proofOfLife) {
       return res.status(404).json({ message: 'No proof of life record found' });
     }
@@ -16,8 +17,8 @@ exports.getProofOfLife = async (req, res) => {
 };
 
 exports.requestProofOfLife = async (req, res) => {
-  // Get proof interval from the request body, default to 30 days if not provided
   const { proofInterval = 30 } = req.body;
+  const userId = req.user.id;
 
   try {
     const now = new Date();
@@ -25,6 +26,7 @@ exports.requestProofOfLife = async (req, res) => {
     nextProof.setDate(now.getDate() + proofInterval); // Adjust proof date based on the interval
 
     const proofOfLife = await ProofOfLife.create({
+      userId,
       lastProof: now,
       nextProof,
     });

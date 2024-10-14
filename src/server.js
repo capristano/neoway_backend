@@ -5,6 +5,7 @@ const emailRoutes = require('./routes/emailRoutes');
 const wishRoutes = require('./routes/wishRoutes');
 const proofOfLifeRoutes = require('./routes/proofOfLifeRoutes');
 const accountRoutes = require('./routes/accountRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
 const sequelize = require('./config/database');
 const swaggerJsdoc = require('swagger-jsdoc');
 const swaggerUi = require('swagger-ui-express');
@@ -19,6 +20,7 @@ app.use('/api/email', emailRoutes);
 app.use('/api/wishes', wishRoutes);
 app.use('/api/proof-of-life', proofOfLifeRoutes);
 app.use('/api/account', accountRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 sequelize.sync().catch((err) => {
   console.error('Unable to connect to the database:', err);

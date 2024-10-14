@@ -12,6 +12,8 @@ const Wish = sequelize.define('Wish', {
     type: DataTypes.STRING,
     allowNull: false,
   },
+  // TODO: need more integrity
+  // JSON format: [{ type: 'email', contact: 'contact@example.com' }]
   contacts: {
     type: DataTypes.JSON,
     allowNull: false,

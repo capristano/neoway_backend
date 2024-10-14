@@ -4,9 +4,11 @@ const StatusEnum = require('../constants/statusEnum');
 exports.getAllWishes = async (req, res) => {
   const { page = 1, limit = 10 } = req.query;
   const offset = (page - 1) * limit;
+  const userId = req.user.id;
 
   try {
     const { rows: wishes, count: totalItems } = await Wish.findAndCountAll({
+      where: { userId },
       limit: parseInt(limit),
       offset: parseInt(offset),
     });
@@ -29,12 +31,16 @@ exports.getAllWishes = async (req, res) => {
 
 exports.createWish = async (req, res) => {
   const { text, contacts, status } = req.body;
+  const userId = req.user.id;
+
   try {
     const wish = await Wish.create({
+      userId,
       text,
       contacts,
       status: status || StatusEnum.ACTIVE,
     });
+
     res.status(201).json({
       message: 'Wish created successfully',
       wish,
@@ -46,15 +52,20 @@ exports.createWish = async (req, res) => {
 
 exports.updateWish = async (req, res) => {
   const { text, contacts, status } = req.body;
+  const id = req.params.id;
+  const userId = req.user.id;
+
   try {
-    const wish = await Wish.findByPk(req.params.id);
+    const wish = await Wish.findOne({ where: { id, userId } });
     if (!wish) {
       return res.status(404).json({ message: 'Wish not found' });
     }
+
     wish.text = text;
     wish.contacts = contacts;
     wish.status = status || StatusEnum.ACTIVE;
     await wish.save();
+
     res.status(200).json({
       message: 'Wish updated successfully',
       wish,
@@ -65,11 +76,15 @@ exports.updateWish = async (req, res) => {
 };
 
 exports.deleteWish = async (req, res) => {
+  const id = req.params.id;
+  const userId = req.user.id;
+
   try {
-    const wish = await Wish.findByPk(req.params.id);
+    const wish = await Wish.findOne({ where: { id, userId } });
     if (!wish) {
       return res.status(404).json({ message: 'Wish not found' });
     }
+
     await wish.destroy();
     res.status(200).json({ message: 'Wish deleted successfully' });
   } catch (error) {

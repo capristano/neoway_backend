@@ -1,6 +1,8 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 const Account = require('./account');
+const Wish = require('./wish');
+const ProofOfLife = require('./proofOfLife');
 
 const User = sequelize.define('User', {
   id: {
@@ -33,5 +35,13 @@ const User = sequelize.define('User', {
 // Associate User with Account
 User.hasOne(Account, { foreignKey: 'userId', onDelete: 'CASCADE' });
 Account.belongsTo(User, { foreignKey: 'userId' });
+
+// Associate User with Wish
+User.hasMany(Wish, { foreignKey: 'userId', onDelete: 'CASCADE' });
+Wish.belongsTo(User, { foreignKey: 'userId' });
+
+// Associate User with ProofOfLife
+User.hasMany(ProofOfLife, { foreignKey: 'userId', onDelete: 'CASCADE' });
+ProofOfLife.belongsTo(User, { foreignKey: 'userId' });
 
 module.exports = User;
