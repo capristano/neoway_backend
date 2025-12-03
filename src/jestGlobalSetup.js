@@ -10,19 +10,33 @@ module.exports = async () => {
 
   try {
     const sequelizeNoDB = new Sequelize(
-      null, // No database specified here
+      'postgres', // No database specified here
       process.env.DB_USER,
       process.env.DB_PASSWORD,
       {
         host: process.env.DB_HOST || '127.0.0.1',
-        dialect: 'mariadb',
+        port: Number(process.env.DB_PORT) || 5432,
+        dialect: process.env.DB_DIALECT || 'postgres',
         logging: false,
       }
     );
 
     // Create the database if it doesn't exist
+    //await sequelizeNoDB.query(
+    //  `CREATE DATABASE IF NOT EXISTS ${process.env.DB_NAME};`
+    //);
+
+    const dbName = process.env.DB_NAME;
     await sequelizeNoDB.query(
-      `CREATE DATABASE IF NOT EXISTS ${process.env.DB_NAME};`
+      `
+      DO $$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = '${dbName}') THEN
+          EXECUTE 'CREATE DATABASE "${dbName}"';
+        END IF;
+      END
+      $$;
+      `
     );
 
     // Close the connection used to create a DB
@@ -35,9 +49,7 @@ module.exports = async () => {
     await sequelize.authenticate();
 
     // Force to recreate database models
-    await sequelize.query('SET FOREIGN_KEY_CHECKS = 0');
     await sequelize.sync({ force: true });
-    await sequelize.query('SET FOREIGN_KEY_CHECKS = 1');
 
     // Start the server and ensure it is fully started before making requests
     await new Promise((resolve) => {
