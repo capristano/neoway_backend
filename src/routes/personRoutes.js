@@ -57,8 +57,6 @@ const authenticateToken = require('../middleware/authMiddleware');
  *               properties:
  *                 people:
  *                   type: array
- *                   items:
- *                     $ref: '#/components/schemas/Person'
  *                 pagination:
  *                   type: object
  *                   properties:
